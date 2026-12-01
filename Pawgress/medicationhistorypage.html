@@ -7,7 +7,7 @@
     </head>
     <body>
         <nav>
-            <h2>Pawgress</h2>   
+            <h2>Pawgress</h2>
             <ul>
                 <li><a href="dashboardpage.html">Dashboard</a></li>
                 <li><a href="petprofilespage.html">Pet Profiles</a></li>
@@ -40,6 +40,25 @@
                     <!-- to be filled with medications dynamically -->
                 </tbody>
             </table>
+            <script>
+                fetch("/medications")
+                    .then(response => response.json())
+                    .then(medications => {
+                        const table = document.getElementById("medBody");
+                        medications.forEach(medication => {
+                            const row = document.createElement("tr");
+                            row.innerHTML = `
+                                                    <td>${medication.PetName}</td>
+                                                    <td>${medication.MedicationName}</td>
+                                                    <td>${medication.Dosage}</td>
+                                                    <td>${medication.Instructions}</td>
+                                                    <td>${medication.Duration}</td>
+                                                `;
+                            table.appendChild(row);
+                        });
+                    })
+                    .catch(error => console.error('Error fetching medications:', error));
+            </script>
         </section>
     </body>
     </html>

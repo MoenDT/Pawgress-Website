@@ -45,7 +45,7 @@ def get_pets():
 @app.route("/medications")
 def medications():
     db = get_connection()
-    cursor = db.cursor()
+    cursor = db.cursor(dictionary=True)
 
     cursor.execute("""
         SELECT Pets.PetName,
@@ -62,7 +62,7 @@ def medications():
     cursor.close()
     db.close()
 
-    return str(results)
+    return jsonify(results)
 
 @app.route("/vet-visits")
 def vet_visits():
