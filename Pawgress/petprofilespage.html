@@ -4,10 +4,11 @@
         <meta charset="UTF-8">
         <title>Pet Profiles Page</title>
         <link rel="stylesheet" href="style.css">
+        <script src="notes.js" defer></script>
     </head>
     <body>
         <nav>
-            <h2>Pawgress</h2>          
+            <h2>Pawgress</h2>
             <ul>
                 <li><a href="dashboardpage.html">Dashboard</a></li>
                 <li class="currentpage"><a href="petprofilespage.html">Pet Profiles</a></li>
@@ -35,33 +36,49 @@
                     </tr>
                 </thead>
 
-                <tbody id="petsBody">
+                <tbody id="visitBody">
                     <!-- to be filled with pets dynamically -->
                 </tbody>
             </table>
+            <div id="notesModal" class="modal">
+                <div class="modalContent zoomIn">
+                    <header class="container modalHeader">
+                        <h2>Pet Profile</h2>
+                        <span class="closeBtn">&times;</span>
+                    </header>
+                    <div class="container modalNotes">
+                        <p id="modalNotesText">Pet profile information will be displayed here.</p>
+                        <p>Name:</p>
+                        <p>Age:</p>
+                        <p>Breed:</p>
+                        <p>Weight:</p>
+                        <p>Birth Date:</p>
+
+                    </div>
+                </div>
+            </div>
+            <script>
+                fetch("/api/pets")
+                    .then(response => response.json())
+                    .then(pets => {
+                        const table = document.getElementById("visitBody");
+
+                        pets.forEach(pet => {
+                            const row = document.createElement("tr");
+
+                            row.innerHTML = `
+                            <td>${pet.PetName}</td>
+                            <td>${pet.DateRegistered || "N/A"}</td>
+                            <td>${pet.LastVetVisit || "N/A"}</td>
+                            <td><button class="viewnotesbutton" data-notes="">View Profile</button></td>
+                        `;
+
+                            table.appendChild(row);
+                        });
+                    })
+                    .catch(error => console.error(error));
+            </script>
         </section>
-        
-<script>
-fetch("/api/pets")
-    .then(response => response.json())
-    .then(pets => {
-        const table = document.getElementById("petsBody");
-
-        pets.forEach(pet => {
-            const row = document.createElement("tr");
-
-            row.innerHTML = `
-                <td>${pet.PetName}</td>
-                <td>${pet.DateRegistered || "N/A"}</td>
-                <td>${pet.LastVetVisit || "N/A"}</td>
-                <td>View</td>
-            `;
-
-            table.appendChild(row);
-        });
-    })
-    .catch(error => console.error(error));
-</script>
 
     </body>
     </html>
