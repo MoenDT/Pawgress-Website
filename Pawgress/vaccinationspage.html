@@ -37,6 +37,25 @@
                     <!-- to be filled with vaccinations dynamically -->
                 </tbody>
             </table>
+            <script>
+                fetch('/vaccinations')
+                    .then(response => response.json())
+                    .then(data => {
+                        const table = document.getElementById('vacBody');
+                        data.forEach(vac => {
+                            const row = document.createElement("tr");
+
+                            row.innerHTML = `
+                            <td>${vac.PetName}</td>
+                            <td>${vac.VaccineName}</td>
+                            <td>${vac.LastDate}</td>
+                            <td>${vac.NextDate}</td>
+                        `;
+
+                            table.appendChild(row);
+                        });
+                    });
+            </script>
         </section>
     </body>
     </html>
