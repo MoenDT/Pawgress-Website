@@ -111,7 +111,7 @@ def vaccinations():
 @app.route("/reminders")
 def reminders():
     db = get_connection()
-    cursor = db.cursor()
+    cursor = db.cursor(dictionary=True)
 
     cursor.execute("""
         SELECT Pets.PetName,
@@ -127,7 +127,7 @@ def reminders():
     cursor.close()
     db.close()
 
-    return str(results)
+    return jsonify(results)
 
 @app.route("/activities")
 def activities():
